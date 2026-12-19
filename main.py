@@ -4,12 +4,12 @@ S=2,3,5,7,11,13,17,19,23,29,31,37
 def p(n):
  d=n-1;s=(d&-d).bit_length()-1;d>>=s
  return all(pow(a,d,n)==1 or any(pow(a,d<<i,n)==n-1 for i in range(s)) for a in S)
-def r(n,c=1,g=gcd):
+def r(n,c=1):
  y=2;d=k=1
  while d<2:
   x=y
   for _ in range(k):
-   y=y*y%n+c;d=g(x-y,n)
+   y=y*y%n+c;d=gcd(x-y,n)
    if d>1:break
   k*=2
  return d if d<n else r(n,c+1)
